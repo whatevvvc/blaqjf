@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121225" />
+
+  <!-- iOS standalone -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Purple Wallet" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <title>Purple Wallet</title>
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="safe-top"></div>
+
+    <main class="shell">
+      <div class="bg-waves" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <button class="icon-btn" id="btnSettings" aria-label="Settings">
+          <span class="hex" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="i">
+              <path d="M12 2l8 4.6v10.8L12 22 4 17.4V6.6L12 2z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M9 8.5h6M9 12h6M9 15.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <div class="top-notch" aria-hidden="true"></div>
+
+        <div class="top-actions">
+          <button class="icon-btn subtle" id="btnSearch" aria-label="Search">
+            <svg viewBox="0 0 24 24" class="i">
+              <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M16.4 16.4 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="icon-btn subtle" id="btnRefresh" aria-label="Refresh prices">
+            <svg viewBox="0 0 24 24" class="i">
+              <path d="M20 12a8 8 0 1 1-2.3-5.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M20 4v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div id="view" class="view"></div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Primary">
+        <div class="bottom-pill" role="tablist">
+          <button class="tab" data-route="wallet" role="tab" aria-label="Wallet">
+            <svg viewBox="0 0 24 24" class="nav-i">
+              <path d="M4 8.5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M4 8.5l1.8-3h14.6L20 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M14.5 13h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="tab tab-center" data-route="swap" role="tab" aria-label="Swap">
+            <svg viewBox="0 0 24 24" class="nav-i">
+              <path d="M7 7h12l-2.2-2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17 17H5l2.2 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19 7l-2.2-2.2M5 17l2.2 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="tab" data-route="portfolio" role="tab" aria-label="Portfolio">
+            <svg viewBox="0 0 24 24" class="nav-i">
+              <path d="M12 3v18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M8.5 7.5c0-1.9 1.6-3.5 3.5-3.5s3.5 1.6 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Settings sheet -->
+      <div class="sheet-backdrop hidden" id="sheetBackdrop">
+        <div class="sheet" role="dialog" aria-modal="true" aria-label="Settings">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <h2 class="sheet-title">Settings</h2>
+
+          <div class="list">
+            <div class="row">
+              <div class="row-left">
+                <span class="row-ic">
+                  <svg viewBox="0 0 24 24" class="i">
+                    <path d="M12 5.5c2.7 0 4.8 2 5.2 4.6.2 1.2-.1 2.4-.8 3.3L12 19l-4.4-5.6c-.7-.9-1-2.1-.8-3.3C7.2 7.5 9.3 5.5 12 5.5z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M9.8 10.5h4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <div class="row-title">Face ID Lock</div>
+                </div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggleFaceId" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row clickable" id="rowNotifications">
+              <div class="row-left">
+                <span class="row-ic">
+                  <svg viewBox="0 0 24 24" class="i">
+                    <path d="M12 22a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M18 16H6c1.2-1 2-2.1 2-5.2V9.5a4 4 0 1 1 8 0v1.3c0 3.1.8 4.2 2 5.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="row-title">Notifications</div>
+              </div>
+              <span class="chev">›</span>
+            </div>
+
+            <div class="row">
+              <div class="row-left">
+                <span class="row-ic">
+                  <svg viewBox="0 0 24 24" class="i">
+                    <path d="M11 5v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M15 7v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M6 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M19 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div class="row-title">Sounds</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggleSounds" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row">
+              <div class="row-left">
+                <span class="row-ic">
+                  <svg viewBox="0 0 24 24" class="i">
+                    <path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M8 10h8M8 14h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div class="row-title">Currency</div>
+              </div>
+              <div class="row-right">USD</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="row">
+              <div class="row-left">
+                <span class="row-ic">
+                  <svg viewBox="0 0 24 24" class="i">
+                    <path d="M12 21s-7-4.4-7-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.6-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  </svg>
+                </span>
+                <div class="row-title">Portfolio Animation</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="togglePortfolioAnim" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row clickable" id="rowReset">
+              <div class="row-left">
+                <span class="row-ic">
+                  <svg viewBox="0 0 24 24" class="i">
+                    <path d="M4 7h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M6.5 7l1 14h9l1-14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M9 7V5h6v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="row-title">Clear Local Data</div>
+              </div>
+              <span class="chev">›</span>
+            </div>
+          </div>
+
+          <button class="sheet-close" id="btnCloseSheet" aria-label="Close settings"></button>
+        </div>
+      </div>
+
+      <!-- Modal -->
+      <div class="modal-backdrop hidden" id="modalBackdrop">
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <button class="modal-back" id="modalBack" aria-label="Back">←</button>
+            <div class="modal-title" id="modalTitle">Details</div>
+            <button class="modal-share" id="modalShare" aria-label="Share">
+              <svg viewBox="0 0 24 24" class="i">
+                <path d="M12 3v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 14v7h14v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="modal-body" id="modalBody"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
